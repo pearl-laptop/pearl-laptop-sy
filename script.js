@@ -6,79 +6,127 @@
 const CONFIG = {
   whatsapp: "963988701803",            // 0988701803 بالصيغة الدولية
   phone: "0988701803",
-  facebook: "https://facebook.com",    // يمكنك وضع رابط صفحة المحل هنا
+  facebook: "https://www.facebook.com/profile.php?id=100063507293638",   // صفحة المحل الرسمية
   address: "السويداء - الشارع المحوري، مقابل حلويات خضير، فوق بيت الغوفر"
 };
 
 /* ---------- 2) الأجهزة ----------
+   price: السعر بالدولار (رقم فقط، مثل 250) - عدّله بسهولة؛ اتركه 0 لإظهار "السعر عند الاستفسار"
    أول 6 أجهزة تظهر في الصفحة الرئيسية، والكل يظهر في all-laptops.html
-   image: مسار صورة الجهاز (مثل "images/e5470.jpg")، وإن تُرك فارغاً أو لم يوجد الملف يظهر رسم بديل
+   images: ألبوم صور الجهاز (مصفوفة، من 1 إلى أي عدد). ضع صورك في مجلد images بجانب الملفات
+           واستبدل المسارات أو احتفظ بنفس الأسماء. أي صورة غير موجودة يظهر مكانها رسم تجريبي.
+           (يمكن أيضاً استخدام image:"..." لصورة واحدة)
    category: study | design | gaming */
 const CATEGORIES = { all:"الكل", gaming:"ألعاب", design:"تصميم ومونتاج", study:"دراسة وأعمال" };
 
 const LAPTOPS = [
-  { name:"Dell Latitude E5470", category:"study", image:"",
-    summary:"جهاز أعمال متين للدراسة والمكتب",
-    cpu:"Intel Core i5-6300U (الجيل السادس)", ram:"8GB DDR4", storage:"256GB SSD",
-    gpu:"Intel HD Graphics 520", screen:"14 إنش Full HD (1920×1080)",
-    condition:"مستعمل - بحالة ممتازة", extras:"شاحن", note:"" },
-  { name:"HP ProBook 450 G2", category:"study", image:"",
-    summary:"شاشة واسعة للاستخدام اليومي والدراسة",
-    cpu:"Intel Core i5-5200U (الجيل الخامس)", ram:"8GB DDR3L", storage:"256GB SSD",
-    gpu:"Intel HD Graphics 5500", screen:"15.6 إنش HD (1366×768)",
-    condition:"مستعمل - بحالة جيدة جداً", extras:"شاحن", note:"" },
-  { name:"Dell Precision 5590", category:"design", image:"",
-    summary:"محطة عمل للمصممين والمهندسين والمونتاج",
-    cpu:"Intel Core i7", ram:"32GB", storage:"1TB SSD NVMe",
-    gpu:"NVIDIA RTX (فئة احترافية)", screen:"15.6 إنش",
-    condition:"يُحدد حسب القطعة المتوفرة", extras:"شاحن",
-    note:"مواصفات مبدئية، يرجى تأكيدها معنا عبر واتساب قبل الطلب." },
-  { name:"Lenovo ThinkPad T480", category:"study", image:"",
-    summary:"خفيف وعملي مع لوحة مفاتيح مريحة",
-    cpu:"Intel Core i5-8350U (الجيل الثامن)", ram:"16GB DDR4", storage:"512GB SSD",
-    gpu:"Intel UHD Graphics 620", screen:"14 إنش Full HD (1920×1080)",
-    condition:"مستعمل - بحالة ممتازة", extras:"شاحن + حقيبة", note:"" },
-  { name:"ASUS TUF Gaming F15", category:"gaming", image:"",
-    summary:"أداء قوي للألعاب والتصميم",
-    cpu:"Intel Core i5-11400H (الجيل 11)", ram:"16GB DDR4", storage:"512GB SSD NVMe",
-    gpu:"NVIDIA GeForce RTX 3050 - 4GB", screen:"15.6 إنش Full HD بتردد 144Hz",
-    condition:"جديد", extras:"شاحن أصلي + ماوس", note:"" },
-  { name:"Dell XPS 15 9570", category:"design", image:"",
-    summary:"شاشة دقيقة وأداء مناسب للتصميم والمونتاج",
-    cpu:"Intel Core i7-8750H (6 أنوية)", ram:"16GB DDR4", storage:"512GB SSD NVMe",
-    gpu:"NVIDIA GeForce GTX 1050 Ti - 4GB", screen:"15.6 إنش Full HD",
-    condition:"مستعمل - بحالة ممتازة", extras:"شاحن أصلي", note:"" },
+  // === أول 6 أجهزة تظهر في الصفحة الرئيسية ===
 
-  { name:"Lenovo Legion 5 15", category:"gaming", image:"",
-    summary:"لابتوب ألعاب بتبريد ممتاز",
-    cpu:"AMD Ryzen 5 4600H", ram:"16GB DDR4", storage:"512GB SSD NVMe",
-    gpu:"NVIDIA GeForce GTX 1650 Ti - 4GB", screen:"15.6 إنش Full HD بتردد 120Hz",
-    condition:"مستعمل - بحالة ممتازة", extras:"شاحن أصلي", note:"" },
-  { name:"HP Victus 16", category:"gaming", image:"",
-    summary:"ألعاب وتصميم بشاشة كبيرة",
-    cpu:"Intel Core i5-11400H", ram:"16GB DDR4", storage:"512GB SSD NVMe",
-    gpu:"NVIDIA GeForce RTX 3050 - 4GB", screen:"16.1 إنش Full HD بتردد 144Hz",
-    condition:"جديد", extras:"شاحن أصلي + حقيبة", note:"" },
-  { name:"HP ZBook Studio G5", category:"design", image:"",
-    summary:"محطة عمل نحيفة للتصميم ثلاثي الأبعاد",
-    cpu:"Intel Core i7-8850H", ram:"32GB DDR4", storage:"512GB SSD NVMe",
-    gpu:"NVIDIA Quadro P1000 - 4GB", screen:"15.6 إنش Full HD",
-    condition:"مستعمل - بحالة جيدة جداً", extras:"شاحن أصلي", note:"" },
-  { name:"HP EliteBook 840 G5", category:"study", image:"",
-    summary:"نحيف وأنيق لرجال الأعمال والطلاب",
-    cpu:"Intel Core i5-8350U", ram:"16GB DDR4", storage:"256GB SSD NVMe",
-    gpu:"Intel UHD Graphics 620", screen:"14 إنش Full HD",
-    condition:"مستعمل - بحالة ممتازة", extras:"شاحن", note:"" },
-  { name:"Dell Latitude 7490", category:"study", image:"",
-    summary:"خفيف الوزن وبطارية جيدة للتنقل",
-    cpu:"Intel Core i7-8650U", ram:"16GB DDR4", storage:"512GB SSD NVMe",
-    gpu:"Intel UHD Graphics 620", screen:"14 إنش Full HD",
-    condition:"مستعمل - بحالة ممتازة", extras:"شاحن", note:"" },
-  { name:"Acer Aspire 5 A515", category:"study", image:"",
-    summary:"اقتصادي وسريع للدراسة والمهام اليومية",
-    cpu:"Intel Core i5-1135G7 (الجيل 11)", ram:"8GB DDR4", storage:"512GB SSD NVMe",
-    gpu:"Intel Iris Xe Graphics", screen:"15.6 إنش Full HD",
-    condition:"جديد", extras:"شاحن أصلي", note:"" }
+  { name:"ASUS TUF Gaming FX505", price:700, category:"gaming", images:["Image/AZUZ-TUF.jpeg", "Image/AZUZ-TUF-F.jpeg", "Image/AZUZ-TUF-N.jpeg"],
+    summary:"لابتوب ألعاب ومونتاج ثقيل بأداء عالي وتبريد احترافي",
+    cpu:"Intel Core i7-9750H (الجيل التاسع)", ram:"16GB", storage:"512GB SSD",
+    gpu:"NVIDIA GeForce GTX 1650 4GB + Intel HD 2GB", screen:"15.6 إنش Full HD IPS",
+    condition:"اوبن بوكس - بحالة ممتازة", extras:"شاحن أوريجينال + حقيبة", note:"" },
+
+  { name:"Dell Precision 3561 - 9NV7JQB", price:550, category:"design", images:["Image/dell-cori-i5-th11-H.jpeg", "Image/dell-cori-i5-th11-H-F.jpeg", "Image/dell-cori-i5-th11-H-N.jpeg"],
+    summary:"محطة عمل قوية للتصميم الهندسي والمونتاج الاحترافي",
+    cpu:"Intel Core i5-11500H (الجيل الحادي عشر)", ram:"16GB", storage:"256GB SSD",
+    gpu:"NVIDIA T600 4GB + Intel UHD Graphics", screen:"15.6 إنش Full HD (1920 × 1080)",
+    condition:"اوبن بوكس - بحالة ممتازة", extras:"شاحن أوريجينال + حقيبة", note:"" },
+
+  { name:"Lenovo ThinkPad E15 - AT91TC3", price:380, category:"design", images:["Image/LENOVO-cori-i5-th11.jpeg", "Image/LENOVO-thinkpad-F.jpeg", "Image/LENOVO-cori-i5-th11-N.jpeg"],
+    summary:"خيار مثالي للمصممين والطلاب بشاشة واسعة وكرت جرافيك سلس",
+    cpu:"Intel Core i5 (الجيل الحادي عشر)", ram:"8GB", storage:"256GB SSD",
+    gpu:"Intel Iris Xe Graphics", screen:"15.6 إنش Full HD (1920 × 1080)",
+    condition:"اوبن بوكس - بحالة ممتازة", extras:"شاحن أوريجينال + حقيبة", note:"" },
+
+  { name:"Lenovo IdeaPad 320", price:475, category:"design", images:["Image/LENOVO-cori-i7-th7.jpeg", "Image/LENOVO-cori-i7-th7-F.jpeg", "Image/LENOVO-cori-i7-th7-N.jpeg"],
+    summary:"أداء قوي للتصميم الجرافيكي وتعدد المهام بذاكرة 16 جيجا",
+    cpu:"Intel Core i7-7500U (الجيل السابع)", ram:"16GB", storage:"256GB SSD",
+    gpu:"NVIDIA GeForce 940MX 4GB + Intel HD 2GB", screen:"15.6 إنش Full HD",
+    condition:"اوبن بوكس - بحالة ممتازة", extras:"شاحن أوريجينال + حقيبة", note:"" },
+
+  { name:"Dell Vostro - AT91TC3 (10th Gen)", price:280, category:"design", images:["Image/dell-cori-i5-th10.jpeg", "Image/dell-cori-i5-th10-F.jpeg", "images/dell-latitude-e5470-3.jpg"],
+    summary:"أداء حديث من الجيل العاشر مع كرت شاشة منفصل للتصميم",
+    cpu:"Intel Core i5-10210U (الجيل العاشر)", ram:"8GB", storage:"256GB SSD",
+    gpu:"AMD Radeon RX 640 + Intel UHD Graphics", screen:"15.6 إنش Full HD",
+    condition:"اوبن بوكس - بحالة ممتازة", extras:"شاحن أوريجينال + حقيبة", note:"" },
+
+  { name:"Dell Latitude 3500", price:260, category:"study", images:["Image/dell-cori-i5-th8.jpeg", "images/dell-latitude-e5470-2.jpg", "Image/dell-cori-i5-th8-N.jpeg"],
+    summary:"لابتوب موثوق وسريع للطلاب والأعمال اليومية",
+    cpu:"Intel Core i5-8265U (الجيل الثامن)", ram:"8GB", storage:"240GB SSD",
+    gpu:"Intel UHD Graphics 620 (2GB)", screen:"15.6 إنش Full HD",
+    condition:"اوبن يوكس - بحالة ممتازة", extras:"شاحن أوريجينال + حقيبة", note:"" },
+
+  // === باقي الأجهزة تظهر في صفحة عرض الكل (View All) ===
+
+  { name:"Lenovo IdeaPad 3 - ARCN35WW", price:360, category:"design", images:["Image/LENOVO-AMD.jpeg", "Image/LENOVO-AMD-RADEON-F.jpeg", "images/dell-latitude-e5470-3.jpg"],
+    summary:"سرعة عالية في المعالجة والتصميم بمعالج Ryzen 7",
+    cpu:"AMD Ryzen 7", ram:"8GB", storage:"256GB SSD",
+    gpu:"AMD Radeon RX Graphics", screen:"15.6 إنش Full HD",
+    condition:"اوبن بوكس - بحالة ممتازة", extras:"شاحن أوريجينال + حقيبة", note:"مع كرتونة الاصلية" },
+
+  { name:"Lenovo IdeaPad L340 - 81LW", price:270, category:"design", images:["Image/Gemini_Generated_Image-1.jpeg", "Image/LENOVO-AMD-F.jpeg", "Image/LENOVO-RYZEN-5-N.jpeg"],
+    summary:"أداء متوازن للتصميم والعمل اليومي بشاشة واسعة",
+    cpu:"AMD Ryzen 5 (الجيل التاسع)", ram:"8GB", storage:"256GB SSD",
+    gpu:"AMD Radeon Graphics 2GB", screen:"15.6 إنش Full HD",
+    condition:"مستعمل - بحالة ممتازة", extras:"شاحن أوريجينال + حقيبة", note:"" },
+
+  { name:"Dell Inspiron 15 3000", price:300, category:"study", images:["Image/dell-cori-i5-th8-AMD.jpeg", "images/dell-latitude-e5470-2.jpg", "images/dell-latitude-e5470-3.jpg"],
+    summary:"شاشة واسعة للاستخدام اليومي والدراسة والعمل المكتبي",
+    cpu:"Intel Core i5 (الجيل الثامن)", ram:"8GB", storage:"240GB SSD",
+    gpu:"AMD Radeon R5 + Intel HD 620", screen:"15.6 إنش HD",
+    condition:"اوبن بوكس - بحالة ممتازة", extras:"شاحن أوريجينال + حقيبة", note:"" },
+
+  { name:"HP ProBook 650 G2", price:280, category:"study", images:["Image/HB-cori-i7-th6.jpeg", "images/dell-latitude-e5470-2.jpg", "images/dell-latitude-e5470-3.jpg"],
+    summary:"جهاز أعمال قوي بمعالج i7 وشاشة مريحة للمحاسبة والدراسة",
+    cpu:"Intel Core i7-6600U (الجيل السادس)", ram:"8GB", storage:"256GB SSD",
+    gpu:"AMD Radeon 2GB + Intel HD 2GB", screen:"15.6 إنش Full HD",
+    condition:"اوبن بوكس - بحالة ممتازة", extras:"شاحن أوريجينال + حقيبة", note:"" },
+
+  { name:"Dell Vostro - AT91TC3 (8th Gen)", price:270, category:"study", images:["Image/dell-cori-i5-th8.jpeg", "images/dell-latitude-e5470-2.jpg", "images/dell-latitude-e5470-3.jpg"],
+    summary:"لابتوب عملي للدراسة والأعمال المكتبية بكرت شاشة إضافي",
+    cpu:"Intel Core i5 (الجيل الثامن)", ram:"8GB", storage:"256GB SSD",
+    gpu:"AMD Radeon 540 + Intel HD Graphics", screen:"14.3 إنش HD",
+    condition:"اوبن بوكس - بحالة ممتازة", extras:"شاحن أوريجينال + حقيبة", note:"مع كرتونة الاصلية" },
+
+  { name:"HP ProBook 450", price:260, category:"study", images:["Image/Gemini_Generated_Image-3.jpeg", "images/dell-latitude-e5470-2.jpg", "Image/HP-cori-i5-th7-N.jpeg"],
+    summary:"جهاز أعمال متين للدراسة والمكتب",
+    cpu:"Intel Core i5-7200U (الجيل السابع)", ram:"8GB", storage:"256GB SSD",
+    gpu:"Intel HD 2GB", screen:"15.6 إنش HD",
+    condition:"اوبن بوكس - بحالة ممتازة", extras:"شاحن أوريجينال + حقيبة", note:"" },
+
+  { name:"Dell Latitude 5480", price:300, category:"study", images:["Image/dell-cori-i5-th7.jpeg", "images/dell-latitude-e5470-2.jpg", "Image/dell-cori-i5-th7-N.jpeg"],
+    summary:"جهاز أعمال متين وخفيف للتنقل والدراسة بكرت شاشة منفصل",
+    cpu:"Intel Core i5 (الجيل السابع)", ram:"8GB", storage:"256GB SSD",
+    gpu:"NVIDIA GeForce 930MX + Intel HD 620", screen:"14 إنش Full HD",
+    condition:"مستعمل - بحالة ممتازة", extras:"شاحن أوريجينال + حقيبة", note:"" },
+
+  { name:"Dell Latitude E5470", price:260, category:"study", images:["Image/dell.jpeg", "Image/dell-cori-i7-th6-F.jpeg", "Image/dell-cori-i7-th6-N.jpeg"],
+    summary:"خفيف الوزن وعالي الاعتمادية للطلاب والتنقل اليومي",
+    cpu:"Intel Core i7-6600U (الجيل السادس)", ram:"8GB", storage:"256GB SSD",
+    gpu:"Intel HD 2GB", screen:"14 إنش Full HD",
+    condition:"اوبن بوكس - بحالة ممتازة", extras:"شاحن أوريجينال + حقيبة", note:"" },
+
+  { name:"Toshiba Satellite R50", price:220, category:"study", images:["Image/TOSHIBA.jpeg", "Image/TOSHIBA-N.jpeg", "images/dell-latitude-e5470-3.jpg"],
+    summary:"خيار اقتصادي عملي للدراسة والتصفح والأعمال المكتبية",
+    cpu:"Intel Core i5-6200U (الجيل السادس)", ram:"8GB", storage:"256GB SSD",
+    gpu:"Intel HD Graphics 520", screen:"15.6 إنش HD",
+    condition:"اوبن بوكس - بحالة ممتازة", extras:"شاحن أوريجينال + حقيبة", note:"" },
+
+  { name:"Dynabook Satellite Pro (Touch)", price:150, category:"study", images:["images/dell-latitude-e5470-1.jpg", "images/dell-latitude-e5470-2.jpg", "images/dell-latitude-e5470-3.jpg"],
+    summary:"جهاز مدمج بشاشة لمس خفيف جداً للتنقل والدراسة",
+    cpu:"Intel Celeron th(10)", ram:"4GB", storage:"120GB SSD",
+    gpu:"Intel HD 2GB", screen:"11.6 إنش تاتش (شاشة لمس)",
+    condition:"اوبن بوكس - بحالة ممتازة", extras:"شاحن أوريجينال + حقيبة", note:"شاشة لمس (Touch)" },
+
+  { name:"Fujitsu - OHR", price:260, category:"gaming", images:["Image/Gemini_Generated_Image.jpeg", "Image/FIJTSZO-F.jpeg", "Image/FUJETSO-N.jpeg"],
+    summary:"لابتوب ألعاب ومونتاج ثقيل بأداء عالي وتبريد احترافي",
+    cpu:"Intel Core i7-6820 HQ (الجيل السادس)", ram:"8GB", storage:"256GB SSD",
+    gpu:"NVIDIA QUADRO 4GB + Intel HD 2GB", screen:"15.6 إنش Full HD IPS",
+    condition:"اوبن بوكس - بحالة ممتازة", extras:"شاحن أوريجينال + حقيبة", note:"" },
+
+
 ];
 
 const ACCESSORIES = [
@@ -94,20 +142,21 @@ const ACCESSORIES = [
 
 /* ---------- عروض الكريسماس والأعياد ----------
    base: اسم جهاز موجود في LAPTOPS تماماً (تؤخذ منه المواصفات)
-   oldPrice / newPrice: الأسعار (أرقام) - الأسعار هنا أمثلة، عدّلها
+   newPrice: السعر بعد الخصم (رقم). السعر القديم يؤخذ تلقائياً من سعر الجهاز في LAPTOPS (أو ضع oldPrice يدوياً)
    badge: الشارة الذهبية على البطاقة | gift: الهدية (تُضاف إلى الملحقات) */
 const OFFER_CURRENCY = "$";
 const OFFERS = [
-  { base:"Lenovo ThinkPad T480", oldPrice:320, newPrice:270,
+  { base:"Dell Latitude E5470", newPrice:220,
     badge:"خصم خاص + حقيبة وماوس هدية", gift:"حقيبة وماوس هدية" },
-  { base:"ASUS TUF Gaming F15", oldPrice:850, newPrice:760,
+  { base:"ASUS TUF Gaming FX505", newPrice:660,
     badge:"خصم العيد + ماوس ألعاب هدية", gift:"ماوس ألعاب هدية" },
-  { base:"Dell XPS 15 9570", oldPrice:620, newPrice:540,
+  { base:"Lenovo IdeaPad 320", newPrice:430,
     badge:"خصم خاص + حقيبة وماوس هدية", gift:"حقيبة وماوس هدية" }
 ].map(o => {
   const b = LAPTOPS.find(l => l.name === o.base) ||
-    { name:o.base, category:"study", image:"", summary:"", cpu:"-", ram:"-", storage:"-", gpu:"-", screen:"-", condition:"-", extras:"" };
+    { name:o.base, category:"study", images:[], summary:"", cpu:"-", ram:"-", storage:"-", gpu:"-", screen:"-", condition:"-", extras:"" };
   return { ...b, ...o,
+    oldPrice: o.oldPrice ?? b.price,
     title: `عرض الكريسماس - ${b.name}`,
     extras: [b.extras, o.gift].filter(Boolean).join(" + "),
     note: "عرض لفترة محدودة وحتى نفاد الكمية. الأسعار قابلة للتأكيد عبر واتساب." };
@@ -128,12 +177,13 @@ const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const waLink = msg => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
-const priceMsg = name => `مرحباً مركز اللؤلؤة، أود السؤال عن سعر اللابتوب: ${name}\nهل هو متوفر حالياً؟`;
+const priceMsg = l => `مرحباً مركز اللؤلؤة، أريد طلب اللابتوب: ${l.name}\n${l.price ? "السعر المعروض: " + l.price + OFFER_CURRENCY + "\n" : ""}هل هو متوفر حالياً؟`;
 const waIcon = '<svg><use href="#i-wa"/></svg>';
 const money = n => `<bdi class="en">${n}${OFFER_CURRENCY}</bdi>`;
 const offPct = o => Math.round((1 - o.newPrice / o.oldPrice) * 100);
 const offerMsg = o => `مرحباً مركز اللؤلؤة، أريد الاستفادة من ${o.title}\nالسعر بعد الخصم: ${o.newPrice}${OFFER_CURRENCY} (بدل ${o.oldPrice}${OFFER_CURRENCY})\n${o.gift ? "مع " + o.gift + "\n" : ""}هل العرض ما زال متوفراً؟`;
-const msgFor = (l, kind) => kind === "o" ? offerMsg(l) : priceMsg(l.name);
+const msgFor = (l, kind) => kind === "o" ? offerMsg(l) : priceMsg(l);
+const priceBlock = l => l.price ? `<span class="lbl">السعر</span> <b class="amount">${money(l.price)}</b>` : `<span class="lbl">السعر عند الاستفسار</span>`;
 
 /* الأيقونات والتدرجات المشتركة */
 document.body.insertAdjacentHTML("afterbegin", `
@@ -150,7 +200,35 @@ document.body.insertAdjacentHTML("afterbegin", `
 </svg>`);
 
 /* رسم بديل للجهاز (يظهر عند عدم وجود صورة) */
-function laptopSVG(cat){
+function keyboardSVG(){
+  let keys = "";
+  for(let r = 0; r < 5; r++){
+    const y = 56 + r * 16.5, left = 80 - (y - 50) * .28, width = 160 + (y - 50) * .56, cw = width / 12;
+    for(let c = 0; c < 12; c++){
+      const hot = (r === 4 && c === 5) || (r === 1 && c === 0);
+      keys += `<rect x="${(left + c * cw + 1).toFixed(1)}" y="${y.toFixed(1)}" width="${(cw - 2).toFixed(1)}" height="12" rx="2" fill="${hot ? "#e50914" : "#fff"}" opacity="${hot ? 1 : .17}"/>`;
+    }
+  }
+  return `<svg class="laptop" viewBox="0 0 320 200" aria-hidden="true">
+    <path d="M72 36h176l40 136H32Z" fill="url(#metal)"/>
+    <path d="M80 48h160l32 118H48Z" fill="#0b0b0e"/>
+    ${keys}
+    <rect x="130" y="142" width="60" height="20" rx="3" fill="#1d1d22" stroke="#3b3b42"/>
+  </svg>`;
+}
+function sideSVG(){
+  return `<svg class="laptop" viewBox="0 0 320 200" aria-hidden="true">
+    <path d="M20 130h280l-6 18c-1 3-4 5-7 5H33c-3 0-6-2-7-5Z" fill="url(#metal)"/>
+    <rect x="62" y="26" width="9" height="108" rx="3.5" fill="url(#metal)" transform="rotate(12 66 130)"/>
+    <rect x="190" y="136" width="16" height="5" rx="2" fill="#0b0b0e"/>
+    <rect x="214" y="136" width="16" height="5" rx="2" fill="#0b0b0e"/>
+    <rect x="238" y="136" width="30" height="5" rx="2" fill="#0b0b0e"/>
+    <circle cx="282" cy="139" r="2.5" fill="#ff1e27"/>
+  </svg>`;
+}
+function laptopSVG(cat, v = 0){
+  if(v === 1) return keyboardSVG();
+  if(v === 2) return sideSVG();
   const scenes = {
     gaming:`<circle cx="160" cy="84" r="46" fill="url(#glowR)"/><path d="M78 118l34-34 30 20 38-44 34 34 22-14" fill="none" stroke="#ff1e27" stroke-width="3.5" stroke-linejoin="round"/><circle cx="160" cy="84" r="7" fill="#fff"/>`,
     design:`<rect x="82" y="44" width="30" height="82" rx="4" fill="#e50914"/><rect x="122" y="66" width="30" height="60" rx="4" fill="#fff"/><rect x="162" y="52" width="30" height="74" rx="4" fill="#8b8b94"/><circle cx="224" cy="68" r="17" fill="none" stroke="#ff1e27" stroke-width="5"/><rect x="204" y="100" width="40" height="8" rx="4" fill="#ff1e27"/>`,
@@ -166,13 +244,55 @@ function laptopSVG(cat){
   </svg>`;
 }
 
+/* ألبوم صور الجهاز: مصفوفة images (أو image واحدة) وإلا 3 رسوم تجريبية */
+const imgsOf = l => {
+  const a = Array.isArray(l.images) ? l.images : [];
+  if(a.length) return a;
+  return l.image ? [l.image] : ["", "", ""];
+};
+const CHEV = {
+  prev: '<svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>',
+  next: '<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>'
+};
 function thumb(l){
-  const art = laptopSVG(l.category);
-  if(!l.image) return art;
-  const holder = document.createElement("div");
-  holder.innerHTML = `<img class="photo" src="${esc(l.image)}" alt="${esc(l.name)}" loading="lazy" onerror="this.outerHTML=window.__art('${l.category}')">`;
-  return holder.innerHTML;
+  const imgs = imgsOf(l), n = imgs.length;
+  const slides = imgs.map((src, i) => `<div class="car-slide">${src
+    ? `<img class="photo" src="${esc(src)}" alt="${esc(l.name)} - صورة ${i + 1}" loading="lazy" draggable="false" onerror="this.outerHTML=window.__art('${l.category}',${i})">`
+    : laptopSVG(l.category, i)}</div>`).join("");
+  const nav = n > 1 ? `
+    <button type="button" class="car-nav prev" aria-label="الصورة السابقة">${CHEV.prev}</button>
+    <button type="button" class="car-nav next" aria-label="الصورة التالية">${CHEV.next}</button>
+    <div class="car-dots">${imgs.map((_, i) => `<button type="button" class="dot${i ? "" : " active"}" data-go="${i}" aria-label="الصورة ${i + 1} من ${n}"></button>`).join("")}</div>` : "";
+  return `<div class="carousel at-start${n > 1 ? "" : " at-end"}" data-n="${n}" data-i="0"><div class="car-track">${slides}</div>${nav}</div>`;
 }
+
+/* تحكم الكاروسيل: الأسهم والنقاط (تفويض أحداث) + مزامنة السحب */
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function carGo(car, i){
+  const t = car.querySelector(".car-track"), n = +car.dataset.n;
+  i = Math.max(0, Math.min(n - 1, i));
+  t.scrollTo({ left: i * t.clientWidth, behavior: reduceMotion ? "auto" : "smooth" });
+}
+function carSync(car){
+  const t = car.querySelector(".car-track"), n = +car.dataset.n;
+  const i = Math.max(0, Math.min(n - 1, Math.round(t.scrollLeft / (t.clientWidth || 1))));
+  car.dataset.i = i;
+  car.querySelectorAll(".dot").forEach((d, k) => d.classList.toggle("active", k === i));
+  car.classList.toggle("at-start", i === 0);
+  car.classList.toggle("at-end", i === n - 1);
+}
+document.addEventListener("click", e => {
+  const nav = e.target.closest(".car-nav"), dot = e.target.closest(".dot");
+  if(!nav && !dot) return;
+  e.preventDefault();
+  const car = (nav || dot).closest(".carousel");
+  carGo(car, dot ? +dot.dataset.go : (+car.dataset.i || 0) + (nav.classList.contains("next") ? 1 : -1));
+});
+document.addEventListener("scroll", e => {
+  const t = e.target;
+  if(!(t instanceof Element) || !t.classList.contains("car-track") || t._raf) return;
+  t._raf = requestAnimationFrame(() => { t._raf = 0; carSync(t.parentElement); });
+}, true);
 window.__art = laptopSVG;
 
 /* ---------- 4) الشعار ---------- */
@@ -202,7 +322,8 @@ function cardHTML(l, i, kind = "l"){
     </div>
     <div class="card-body">
       <h3><bdi>${esc(l.name)}</bdi></h3>
-      ${o ? `<div class="price-row"><span class="new">${money(l.newPrice)}</span><s class="old">${money(l.oldPrice)}</s></div>` : ""}
+      ${o ? `<div class="price-row"><span class="new">${money(l.newPrice)}</span><s class="old">${money(l.oldPrice)}</s></div>`
+          : `<div class="price-tag">${priceBlock(l)}</div>`}
       <ul class="specs">
         <li>المعالج <b><bdi>${esc(l.cpu)}</bdi></b></li>
         <li>الرام <b><bdi>${esc(l.ram)}</bdi></b></li>
@@ -257,15 +378,16 @@ if($("#chips")){
 const overlay = $("#overlay");
 let lastFocus = null;
 
-function openModal(l, opener, kind = "l"){
+function openModal(l, opener, kind = "l", startIdx = 0){
   lastFocus = opener;
   const o = kind === "o";
   const pb = $("#mPrice");
   if(pb){
-    pb.hidden = !o;
-    pb.innerHTML = o ? `<span class="new">${money(l.newPrice)}</span> <s class="old">${money(l.oldPrice)}</s> <span class="off-pill">خصم ${offPct(l)}%</span><div class="gift">🎁 ${esc(l.badge)}</div>` : "";
+    pb.hidden = false;
+    pb.classList.toggle("regular", !o);
+    pb.innerHTML = !o ? priceBlock(l) : `<span class="new">${money(l.newPrice)}</span> <s class="old">${money(l.oldPrice)}</s> <span class="off-pill">خصم ${offPct(l)}%</span><div class="gift">🎁 ${esc(l.badge)}</div>`;
   }
-  if($("#mWaText")) $("#mWaText").textContent = o ? "اطلب العرض عبر واتساب" : "اسأل عن السعر عبر واتساب";
+  if($("#mWaText")) $("#mWaText").textContent = o ? "اطلب العرض عبر واتساب" : "اطلب الآن عبر واتساب";
   $("#mTitle").textContent = l.name;
   $("#mSummary").textContent = l.summary;
   $("#mThumb").innerHTML = thumb(l);
@@ -278,6 +400,8 @@ function openModal(l, opener, kind = "l"){
   overlay.setAttribute("aria-hidden","false");
   document.body.classList.add("locked");
   $("#modal").scrollTop = 0;
+  const mt = $("#mThumb .car-track");
+  if(mt && startIdx){ mt.scrollTo({ left: startIdx * mt.clientWidth, behavior: "auto" }); }
   setTimeout(() => $("#close").focus(), 60);
 }
 function closeModal(){
@@ -287,11 +411,12 @@ function closeModal(){
   if(lastFocus) lastFocus.focus({preventScroll:true});
 }
 [gridEl, offersEl].forEach(g => g?.addEventListener("click", e => {
-  if(e.target.closest("a")) return;   // زر واتساب لا يفتح النافذة
+  if(e.target.closest("a, .car-nav, .dot")) return;   // واتساب والأسهم والنقاط لا تفتح النافذة
   const card = e.target.closest(".card");
   if(!card) return;
   const kind = card.dataset.kind;
-  openModal((kind === "o" ? OFFERS : LAPTOPS)[card.dataset.i], card.querySelector("button"), kind);
+  const car = card.querySelector(".carousel");
+  openModal((kind === "o" ? OFFERS : LAPTOPS)[card.dataset.i], card.querySelector("button"), kind, car ? +car.dataset.i || 0 : 0);
 }));
 $("#close")?.addEventListener("click", closeModal);
 overlay?.addEventListener("click", e => { if(e.target === overlay) closeModal(); });
@@ -324,7 +449,7 @@ $("#form")?.addEventListener("submit", e => {
 });
 
 /* ---------- 8) الروابط العامة ---------- */
-function external(a, url){ a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+function external(a, url){ a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; }
 $$("[data-wa]").forEach(a => external(a, waLink(a.dataset.wa)));
 $$("[data-fb]").forEach(a => external(a, CONFIG.facebook));
 $$("[data-map]").forEach(a => external(a, "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("الشارع المحوري، السويداء، سوريا")));
